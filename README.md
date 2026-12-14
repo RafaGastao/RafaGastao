@@ -57,6 +57,14 @@ Tudo abaixo eu já usei em projetos que estão aqui no meu GitHub.
 
 ➡️ Veja todos no meu **[portfólio](https://rafagastao.github.io/Portfolio/)**.
 
+## 🐍 Minhas contribuições
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/github-snake.svg">
+  <img alt="Cobrinha comendo minhas contribuições" src="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/github-snake.svg">
+</picture>
+
 ## 📜 Formação
 
 - **Sistemas de Informação** · Universidade de Mogi das Cruzes (2023–2026)
