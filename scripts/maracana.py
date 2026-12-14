@@ -6,6 +6,38 @@ Uso: python scripts/maracana.py ENTRADA.svg SAIDA.svg
 import re
 import sys
 
+
+def grow(svg, per_cell=2, size=13.0):
+    """Faz a cobrinha crescer: um gomo novo a cada `per_cell` quadradinhos comidos."""
+    dur = re.search(r"animation:none linear (\d+)ms", svg).group(1)
+    head = re.search(r"@keyframes s0\{(.*?)\}\}", svg).group(1) + "}"
+    frames = []
+    for sel, tr in re.findall(r"([\d.,%]+)\{transform:([^}]*)\}", head):
+        for pc in sel.split(","):
+            frames.append((float(pc.rstrip("%")), tr))
+    frames.sort()
+    step = [f for f, _ in frames if f > 0][0]  # tempo de uma casa
+    end = frames[-1][0]
+    eats = sorted(float(x) for x in re.findall(r"@keyframes c\w+\{([\d.]+)%", svg))
+    extra = len(eats) // per_cell
+    css, rects = [], []
+    off = (16 - size) / 2
+    for i in range(extra):
+        k = 4 + i
+        shifted = [(min(f + k * step, end - 0.01) if 0 < f < end else f, tr) for f, tr in frames]
+        kf = "".join(f"{f:.3f}%{{transform:{tr}}}" for f, tr in shifted)
+        appear = eats[(i + 1) * per_cell - 1] + 0.01
+        color = "#c8102e" if k % 2 == 0 else "#000000"
+        css.append(f"@keyframes sx{k}{{{kf}}}"
+                   f"@keyframes gx{k}{{0%,{appear - 0.01:.3f}%{{opacity:0}}{appear:.3f}%,{end - 0.01:.3f}%{{opacity:1}}{end:.3f}%,100%{{opacity:0}}}}"
+                   f".s.sx{k}{{fill:{color};animation:sx{k} {dur}ms linear infinite,gx{k} {dur}ms linear infinite;opacity:0}}")
+        rects.append(f'<rect class="s sx{k}" x="{off}" y="{off}" width="{size}" height="{size}" rx="3" ry="3"/>')
+    svg = svg.replace("</style>", "".join(css) + "</style>", 1)
+    first = svg.index('<rect class="s s0"')
+    # gomos novos desenhados antes (por baixo) da cabeça
+    return svg[:first] + "".join(reversed(rects)) + svg[first:]
+
+
 src = open(sys.argv[1], encoding="utf-8").read()
 
 # área original do snk: viewBox -16 -32 880 192 (grade em 0..848 x 0..112)
@@ -62,4 +94,5 @@ out = re.sub(r'viewBox="[^"]*" width="[^"]*" height="[^"]*"',
              f'viewBox="{ox - 4} {oy - 4} {ow + 8} {oh + 8}" width="{ow + 8}" height="{oh + 8}"', src, count=1)
 out = out.replace("</style>", style + "</style>", 1)
 out = re.sub(r"(</style>)", r"\1" + background.replace("\\", "\\\\"), out, count=1)
+out = grow(out)
 open(sys.argv[2], "w", encoding="utf-8").write(out)
