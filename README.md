@@ -59,6 +59,7 @@ Tudo abaixo eu já usei em projetos que estão aqui no meu GitHub.
 
 ## 📜 Formação
 
+- **Sistemas de Informação** · Universidade de Mogi das Cruzes (2023–2026)
 - **Desenvolvedor Full Stack** · Vai na Web (234h)
 - **HTML e CSS para Iniciantes** · Origamid (46h)
 - **Carreira em Cibersegurança**
