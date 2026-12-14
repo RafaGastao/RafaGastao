@@ -7,7 +7,7 @@ import re
 import sys
 
 
-def grow(svg, per_cell=2, size=13.0):
+def grow(svg, per_cell=2, size=12.0):
     """Faz a cobrinha crescer: um gomo novo a cada `per_cell` quadradinhos comidos."""
     dur = re.search(r"animation:none linear (\d+)ms", svg).group(1)
     head = re.search(r"@keyframes s0\{(.*?)\}\}", svg).group(1) + "}"
@@ -31,7 +31,7 @@ def grow(svg, per_cell=2, size=13.0):
         css.append(f"@keyframes sx{k}{{{kf}}}"
                    f"@keyframes gx{k}{{0%,{appear - 0.01:.3f}%{{opacity:0}}{appear:.3f}%,{end - 0.01:.3f}%{{opacity:1}}{end:.3f}%,100%{{opacity:0}}}}"
                    f".s.sx{k}{{fill:{color};animation:sx{k} {dur}ms linear infinite,gx{k} {dur}ms linear infinite;opacity:0}}")
-        rects.append(f'<rect class="s sx{k}" x="{off}" y="{off}" width="{size}" height="{size}" rx="3" ry="3"/>')
+        rects.append(f'<rect class="s sx{k}" x="{off}" y="{off}" width="{size}" height="{size}" rx="{size / 2}" ry="{size / 2}"/>')
     svg = svg.replace("</style>", "".join(css) + "</style>", 1)
     first = svg.index('<rect class="s s0"')
     # gomos novos desenhados antes (por baixo) da cabeça
@@ -95,4 +95,9 @@ out = re.sub(r'viewBox="[^"]*" width="[^"]*" height="[^"]*"',
 out = out.replace("</style>", style + "</style>", 1)
 out = re.sub(r"(</style>)", r"\1" + background.replace("\\", "\\\\"), out, count=1)
 out = grow(out)
+# todos os gomos como bolinhas do mesmo tamanho (a cabeça um pouco maior)
+out = re.sub(r'<rect class="s (s[0-3])"[^>]*/>',
+             lambda m: (f'<rect class="s {m.group(1)}" x="1.5" y="1.5" width="13" height="13" rx="6.5" ry="6.5"/>'
+                        if m.group(1) == "s0" else
+                        f'<rect class="s {m.group(1)}" x="2" y="2" width="12" height="12" rx="6" ry="6"/>'), out)
 open(sys.argv[2], "w", encoding="utf-8").write(out)
