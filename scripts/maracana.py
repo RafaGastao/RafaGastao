@@ -31,9 +31,9 @@ def grow(svg, per_cell=2, size=12.0):
         css.append(f"@keyframes sx{k}{{{kf}}}"
                    f"@keyframes gx{k}{{0%,{appear - 0.01:.3f}%{{opacity:0}}{appear:.3f}%,{end - 0.01:.3f}%{{opacity:1}}{end:.3f}%,100%{{opacity:0}}}}"
                    f".s.sx{k}{{fill:{color};animation:sx{k} {dur}ms linear infinite,gx{k} {dur}ms linear infinite;opacity:0}}")
-        rects.append(f'<rect class="s sx{k}" x="{off}" y="{off}" width="{size}" height="{size}" rx="{size / 2}" ry="{size / 2}"/>')
+        rects.append(f'<circle class="s sx{k}" cx="8" cy="8" r="{size / 2}"/>')
     svg = svg.replace("</style>", "".join(css) + "</style>", 1)
-    first = svg.index('<rect class="s s0"')
+    first = svg.index('<rect class="s s0"')  # gomos originais ainda são <rect> aqui
     # gomos novos desenhados antes (por baixo) da cabeça
     return svg[:first] + "".join(reversed(rects)) + svg[first:]
 
@@ -97,7 +97,7 @@ out = re.sub(r"(</style>)", r"\1" + background.replace("\\", "\\\\"), out, count
 out = grow(out)
 # todos os gomos como bolinhas do mesmo tamanho (a cabeça um pouco maior)
 out = re.sub(r'<rect class="s (s[0-3])"[^>]*/>',
-             lambda m: (f'<rect class="s {m.group(1)}" x="1.5" y="1.5" width="13" height="13" rx="6.5" ry="6.5"/>'
+             lambda m: (f'<circle class="s {m.group(1)}" cx="8" cy="8" r="6.5"/>'
                         if m.group(1) == "s0" else
-                        f'<rect class="s {m.group(1)}" x="2" y="2" width="12" height="12" rx="6" ry="6"/>'), out)
+                        f'<circle class="s {m.group(1)}" cx="8" cy="8" r="6"/>'), out)
 open(sys.argv[2], "w", encoding="utf-8").write(out)

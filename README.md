@@ -59,7 +59,7 @@ Tudo abaixo eu já usei em projetos que estão aqui no meu GitHub.
 
 ## 🐍 Minhas contribuições
 
-<img alt="Cobrinha rubro-negra comendo minhas contribuições num estádio" src="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/cobrinha-estadio.svg?v=3">
+<img alt="Cobrinha rubro-negra comendo minhas contribuições num estádio" src="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/cobrinha-estadio.svg?v=4">
 
 ## 📜 Formação
 
