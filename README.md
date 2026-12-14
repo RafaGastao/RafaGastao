@@ -57,9 +57,13 @@ Tudo abaixo eu já usei em projetos que estão aqui no meu GitHub.
 
 ➡️ Veja todos no meu **[portfólio](https://rafagastao.github.io/Portfolio/)**.
 
-## 🐕 Minhas contribuições
+## 🐍 Minhas contribuições
 
-<img alt="Cachorro comendo minhas contribuições" src="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/cachorro-contribuicoes.svg">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/cobrinha-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/cobrinha.svg">
+  <img alt="Cobrinha comendo minhas contribuições" src="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/cobrinha.svg">
+</picture>
 
 ## 📜 Formação
 
