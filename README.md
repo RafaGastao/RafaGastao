@@ -59,11 +59,7 @@ Tudo abaixo eu já usei em projetos que estão aqui no meu GitHub.
 
 ## 🐍 Minhas contribuições
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/cobrinha-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/cobrinha.svg">
-  <img alt="Cobrinha comendo minhas contribuições" src="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/cobrinha.svg">
-</picture>
+<img alt="Cobrinha rubro-negra comendo minhas contribuições num estádio" src="https://raw.githubusercontent.com/RafaGastao/RafaGastao/output/cobrinha-estadio.svg">
 
 ## 📜 Formação
 

@@ -15,13 +15,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Gerar a cobrinha em vermelho e preto
+      - name: Gerar a cobrinha
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/cobrinha.svg?color_snake=#000000&color_dots=#ebedf0,#f4a3a8,#e0505c,#c8102e,#7a0010
-            dist/cobrinha-dark.svg?color_snake=#ffffff&color_dots=#1c1c1c,#5c0a0a,#8b0000,#c8102e,#ff2a2a
+            base/cobrinha.svg?color_snake=#c8102e&color_dots=#1c1c1c,#8b0016,#b3001f,#e01633,#ff4757
+
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Montar o estádio em volta da cobrinha
+        run: |
+          mkdir -p dist
+          python3 repo/scripts/maracana.py base/cobrinha.svg dist/cobrinha-estadio.svg
 
       - name: Publicar na branch output
         uses: crazy-max/ghaction-github-pages@v4
